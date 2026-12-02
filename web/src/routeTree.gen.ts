@@ -50,6 +50,9 @@ import { Route as AuthenticatedSecurityIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedSubscriptionsIndexRouteImport } from './routes/_authenticated/subscriptions/index'
 import { Route as AuthenticatedSystemInfoIndexRouteImport } from './routes/_authenticated/system-info/index'
 import { Route as AuthenticatedSystemSettingsIndexRouteImport } from './routes/_authenticated/system-settings/index'
+import { Route as AuthenticatedTappoRebateAdminIndexRouteImport } from './routes/_authenticated/tappo-rebate-admin/index'
+import { Route as AuthenticatedTappoRewardsIndexRouteImport } from './routes/_authenticated/tappo-rewards/index'
+import { Route as AuthenticatedTappoWithdrawalsIndexRouteImport } from './routes/_authenticated/tappo-withdrawals/index'
 import { Route as AuthenticatedTaskPluginsIndexRouteImport } from './routes/_authenticated/task-plugins/index'
 import { Route as AuthenticatedUsageLogsIndexRouteImport } from './routes/_authenticated/usage-logs/index'
 import { Route as AuthenticatedUsageLogsSectionRouteImport } from './routes/_authenticated/usage-logs/$section'
@@ -293,6 +296,24 @@ const AuthenticatedSystemSettingsIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedSystemSettingsRouteRoute,
   } as any)
+const AuthenticatedTappoRebateAdminIndexRoute =
+  AuthenticatedTappoRebateAdminIndexRouteImport.update({
+    id: '/tappo-rebate-admin/',
+    path: '/tappo-rebate-admin/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTappoRewardsIndexRoute =
+  AuthenticatedTappoRewardsIndexRouteImport.update({
+    id: '/tappo-rewards/',
+    path: '/tappo-rewards/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTappoWithdrawalsIndexRoute =
+  AuthenticatedTappoWithdrawalsIndexRouteImport.update({
+    id: '/tappo-withdrawals/',
+    path: '/tappo-withdrawals/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTaskPluginsIndexRoute =
   AuthenticatedTaskPluginsIndexRouteImport.update({
     id: '/task-plugins/',
@@ -478,6 +499,9 @@ export interface FileRoutesByFullPath {
   '/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
   '/system-info/': typeof AuthenticatedSystemInfoIndexRoute
   '/system-settings/': typeof AuthenticatedSystemSettingsIndexRoute
+  '/tappo-rebate-admin/': typeof AuthenticatedTappoRebateAdminIndexRoute
+  '/tappo-rewards/': typeof AuthenticatedTappoRewardsIndexRoute
+  '/tappo-withdrawals/': typeof AuthenticatedTappoWithdrawalsIndexRoute
   '/task-plugins/': typeof AuthenticatedTaskPluginsIndexRoute
   '/usage-logs/': typeof AuthenticatedUsageLogsIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
@@ -542,6 +566,9 @@ export interface FileRoutesByTo {
   '/subscriptions': typeof AuthenticatedSubscriptionsIndexRoute
   '/system-info': typeof AuthenticatedSystemInfoIndexRoute
   '/system-settings': typeof AuthenticatedSystemSettingsIndexRoute
+  '/tappo-rebate-admin': typeof AuthenticatedTappoRebateAdminIndexRoute
+  '/tappo-rewards': typeof AuthenticatedTappoRewardsIndexRoute
+  '/tappo-withdrawals': typeof AuthenticatedTappoWithdrawalsIndexRoute
   '/task-plugins': typeof AuthenticatedTaskPluginsIndexRoute
   '/usage-logs': typeof AuthenticatedUsageLogsIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -610,6 +637,9 @@ export interface FileRoutesById {
   '/_authenticated/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
   '/_authenticated/system-info/': typeof AuthenticatedSystemInfoIndexRoute
   '/_authenticated/system-settings/': typeof AuthenticatedSystemSettingsIndexRoute
+  '/_authenticated/tappo-rebate-admin/': typeof AuthenticatedTappoRebateAdminIndexRoute
+  '/_authenticated/tappo-rewards/': typeof AuthenticatedTappoRewardsIndexRoute
+  '/_authenticated/tappo-withdrawals/': typeof AuthenticatedTappoWithdrawalsIndexRoute
   '/_authenticated/task-plugins/': typeof AuthenticatedTaskPluginsIndexRoute
   '/_authenticated/usage-logs/': typeof AuthenticatedUsageLogsIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -677,6 +707,9 @@ export interface FileRouteTypes {
     | '/subscriptions/'
     | '/system-info/'
     | '/system-settings/'
+    | '/tappo-rebate-admin/'
+    | '/tappo-rewards/'
+    | '/tappo-withdrawals/'
     | '/task-plugins/'
     | '/usage-logs/'
     | '/users/'
@@ -741,6 +774,9 @@ export interface FileRouteTypes {
     | '/subscriptions'
     | '/system-info'
     | '/system-settings'
+    | '/tappo-rebate-admin'
+    | '/tappo-rewards'
+    | '/tappo-withdrawals'
     | '/task-plugins'
     | '/usage-logs'
     | '/users'
@@ -808,6 +844,9 @@ export interface FileRouteTypes {
     | '/_authenticated/subscriptions/'
     | '/_authenticated/system-info/'
     | '/_authenticated/system-settings/'
+    | '/_authenticated/tappo-rebate-admin/'
+    | '/_authenticated/tappo-rewards/'
+    | '/_authenticated/tappo-withdrawals/'
     | '/_authenticated/task-plugins/'
     | '/_authenticated/usage-logs/'
     | '/_authenticated/users/'
@@ -1140,6 +1179,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSystemSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedSystemSettingsRouteRoute
     }
+    '/_authenticated/tappo-rebate-admin/': {
+      id: '/_authenticated/tappo-rebate-admin/'
+      path: '/tappo-rebate-admin'
+      fullPath: '/tappo-rebate-admin/'
+      preLoaderRoute: typeof AuthenticatedTappoRebateAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tappo-rewards/': {
+      id: '/_authenticated/tappo-rewards/'
+      path: '/tappo-rewards'
+      fullPath: '/tappo-rewards/'
+      preLoaderRoute: typeof AuthenticatedTappoRewardsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tappo-withdrawals/': {
+      id: '/_authenticated/tappo-withdrawals/'
+      path: '/tappo-withdrawals'
+      fullPath: '/tappo-withdrawals/'
+      preLoaderRoute: typeof AuthenticatedTappoWithdrawalsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/task-plugins/': {
       id: '/_authenticated/task-plugins/'
       path: '/task-plugins'
@@ -1420,6 +1480,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSecurityIndexRoute: typeof AuthenticatedSecurityIndexRoute
   AuthenticatedSubscriptionsIndexRoute: typeof AuthenticatedSubscriptionsIndexRoute
   AuthenticatedSystemInfoIndexRoute: typeof AuthenticatedSystemInfoIndexRoute
+  AuthenticatedTappoRebateAdminIndexRoute: typeof AuthenticatedTappoRebateAdminIndexRoute
+  AuthenticatedTappoRewardsIndexRoute: typeof AuthenticatedTappoRewardsIndexRoute
+  AuthenticatedTappoWithdrawalsIndexRoute: typeof AuthenticatedTappoWithdrawalsIndexRoute
   AuthenticatedTaskPluginsIndexRoute: typeof AuthenticatedTaskPluginsIndexRoute
   AuthenticatedUsageLogsIndexRoute: typeof AuthenticatedUsageLogsIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
@@ -1450,6 +1513,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSecurityIndexRoute: AuthenticatedSecurityIndexRoute,
   AuthenticatedSubscriptionsIndexRoute: AuthenticatedSubscriptionsIndexRoute,
   AuthenticatedSystemInfoIndexRoute: AuthenticatedSystemInfoIndexRoute,
+  AuthenticatedTappoRebateAdminIndexRoute:
+    AuthenticatedTappoRebateAdminIndexRoute,
+  AuthenticatedTappoRewardsIndexRoute: AuthenticatedTappoRewardsIndexRoute,
+  AuthenticatedTappoWithdrawalsIndexRoute:
+    AuthenticatedTappoWithdrawalsIndexRoute,
   AuthenticatedTaskPluginsIndexRoute: AuthenticatedTaskPluginsIndexRoute,
   AuthenticatedUsageLogsIndexRoute: AuthenticatedUsageLogsIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,

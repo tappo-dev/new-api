@@ -127,6 +127,7 @@ func GetStatus(c *gin.Context) {
 		"log_max_range_days":          operation_setting.GetLogSetting().MaxRangeDays,
 		"quota_remind_enabled":        common.QuotaRemindEnabled,
 		"quota_remind_threshold":      common.QuotaRemindThreshold,
+		"tappo_rebate_enabled":        operation_setting.GetTappoRebateSetting().Enabled, // tappo: 邀请返佣开关
 	}
 
 	// 根据启用状态注入可选内容

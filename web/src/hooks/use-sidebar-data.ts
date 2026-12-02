@@ -18,11 +18,14 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import {
   Activity,
+  BadgePercent,
   Box,
   ClipboardList,
   CreditCard,
   FileText,
   FlaskConical,
+  Gift,
+  HandCoins,
   Key,
   LayoutDashboard,
   ListTodo,
@@ -41,6 +44,7 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import type { SidebarBadges, SidebarData } from '@/components/layout/types'
+import { useStatus } from '@/hooks/use-status'
 import { ROLE } from '@/lib/roles'
 
 /**
@@ -51,6 +55,9 @@ import { ROLE } from '@/lib/roles'
  */
 export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
   const { t } = useTranslation()
+  // tappo: 邀请返佣未启用时隐藏用户入口
+  const { status } = useStatus()
+  const tappoRebateEnabled = status?.tappo_rebate_enabled === true
 
   return {
     navGroups: [
@@ -127,6 +134,21 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             url: '/security',
             icon: ShieldCheck,
           },
+          // tappo: 邀请返佣
+          ...(tappoRebateEnabled
+            ? [
+                {
+                  title: t('Invitation Rewards'),
+                  url: '/tappo-rewards',
+                  icon: Gift,
+                },
+                {
+                  title: t('Withdrawals'),
+                  url: '/tappo-withdrawals',
+                  icon: HandCoins,
+                },
+              ]
+            : []),
         ],
       },
       {
@@ -157,6 +179,12 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             title: t('Subscriptions'),
             url: '/subscriptions',
             icon: CreditCard,
+          },
+          // tappo: 邀请返佣
+          {
+            title: t('Rebate Management'),
+            url: '/tappo-rebate-admin',
+            icon: BadgePercent,
           },
           {
             title: t('System Info'),

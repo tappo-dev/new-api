@@ -380,6 +380,10 @@ func migrateDB() error {
 	if err != nil {
 		return err
 	}
+	// tappo: 邀请返佣表
+	if err := DB.AutoMigrate(&TappoRebate{}, &TappoRebateProfile{}, &TappoWithdrawal{}); err != nil {
+		return err
+	}
 	if err := InitializeUserAuthVersions(); err != nil {
 		return err
 	}

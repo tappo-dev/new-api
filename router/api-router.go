@@ -449,4 +449,5 @@ func SetApiRouter(router *gin.Engine) {
 			deploymentsRoute.DELETE("/:id", controller.DeleteDeployment)
 		}
 	}
+	setTappoApiRouter(apiRouter) // tappo: 二开接口
 }
