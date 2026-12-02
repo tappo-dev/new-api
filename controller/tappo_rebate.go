@@ -14,7 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// 邀请返佣（tappo 二开）接口，规则见 tappo/需求-邀请返佣.md。
+// 邀请返佣（tappo 二开）接口。
 
 const tappoRebateReleaseTaskType = "tappo_rebate_release"
 

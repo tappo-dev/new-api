@@ -13,7 +13,7 @@ import (
 	"gorm.io/gorm/clause"
 )
 
-// 邀请返佣（tappo 二开），规则见 tappo/需求-邀请返佣.md。
+// 邀请返佣（tappo 二开）：返佣生成、到账、会员比例与提现账户。
 
 const (
 	TappoRebateStatusPending   = "pending"

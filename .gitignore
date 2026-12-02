@@ -44,3 +44,6 @@ relaykit/relayconvert/chat_responses_live_local_test.go
 service/openaicompat/chat_responses_live_local_test.go
 go.work
 go.work.sum
+
+# tappo: 私有资料目录（需求、TODO、运维与升级说明），只保存在本地，不提交
+/tappo/

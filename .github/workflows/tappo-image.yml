@@ -1,5 +1,5 @@
 # tappo: 推送 `*-tappo.*` tag 时构建 linux/amd64 镜像并推送到 GHCR，tag 写入 VERSION。
-# 上游自带的 docker-build 等工作流在本 fork 的 Actions 设置里禁用，见 tappo/README.md。
+# 上游自带的 docker-build 等工作流对所有 tag 触发，需在本 fork 的 Actions 设置里保持禁用。
 name: Publish tappo image (GHCR)
 
 on:
