@@ -25,7 +25,6 @@ import {
   FileText,
   FlaskConical,
   Gift,
-  HandCoins,
   Key,
   LayoutDashboard,
   ListTodo,
@@ -134,18 +133,13 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             url: '/security',
             icon: ShieldCheck,
           },
-          // tappo: 邀请返佣
+          // tappo: 邀请返佣（提现申请是该页面内的标签页）
           ...(tappoRebateEnabled
             ? [
                 {
                   title: t('Invitation Rewards'),
                   url: '/tappo-rewards',
                   icon: Gift,
-                },
-                {
-                  title: t('Withdrawals'),
-                  url: '/tappo-withdrawals',
-                  icon: HandCoins,
                 },
               ]
             : []),

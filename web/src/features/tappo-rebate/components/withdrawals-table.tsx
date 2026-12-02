@@ -43,10 +43,9 @@ export function WithdrawalsTable() {
       isLoading={paged.isLoading}
       isFetching={paged.isFetching}
       toolbarProps={null}
+      paginationInFooter={false}
       emptyTitle={t('No withdrawal requests')}
-      emptyDescription={t(
-        'Withdraw your available rewards from the Invitation Rewards page.'
-      )}
+      emptyDescription={t('Your withdrawal requests will appear here.')}
       skeletonKeyPrefix='tappo-withdrawals-skeleton'
     />
   )

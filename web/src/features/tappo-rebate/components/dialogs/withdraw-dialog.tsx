@@ -47,6 +47,8 @@ interface WithdrawDialogProps {
   accountName: string
   accountNo: string
   onEditAccount: () => void
+  /** Called after the server accepts the request. */
+  onSubmitted?: () => void
 }
 
 export function WithdrawDialog(props: WithdrawDialogProps) {
@@ -78,6 +80,7 @@ export function WithdrawDialog(props: WithdrawDialogProps) {
         queryKey: TAPPO_REBATE_QUERY_KEYS.all,
       })
       props.onOpenChange(false)
+      props.onSubmitted?.()
     },
   })
 

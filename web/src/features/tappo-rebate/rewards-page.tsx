@@ -34,6 +34,7 @@ import { InviteesTable } from './components/invitees-table'
 import { RebateRecordsTable } from './components/rebate-records-table'
 import { RewardInfoCards } from './components/reward-info-cards'
 import { RewardsStats } from './components/rewards-stats'
+import { WithdrawalsTable } from './components/withdrawals-table'
 import { TAPPO_REBATE_QUERY_KEYS } from './constants'
 
 export function TappoRewardsPage() {
@@ -44,6 +45,7 @@ export function TappoRewardsPage() {
   const [accountOpen, setAccountOpen] = useState(false)
   const [withdrawAfterAccount, setWithdrawAfterAccount] = useState(false)
   const [transferOpen, setTransferOpen] = useState(false)
+  const [tab, setTab] = useState('invitees')
 
   const overviewQuery = useQuery({
     queryKey: TAPPO_REBATE_QUERY_KEYS.overview(),
@@ -115,7 +117,7 @@ export function TappoRewardsPage() {
             />
 
             <div className='grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'>
-              <Tabs defaultValue='invitees' className='min-w-0'>
+              <Tabs value={tab} onValueChange={setTab} className='min-w-0'>
                 <TabsList>
                   <TabsTrigger value='invitees'>
                     {t('Invitation records')}
@@ -123,12 +125,18 @@ export function TappoRewardsPage() {
                   <TabsTrigger value='records'>
                     {t('Earnings details')}
                   </TabsTrigger>
+                  <TabsTrigger value='withdrawals'>
+                    {t('Withdrawals')}
+                  </TabsTrigger>
                 </TabsList>
                 <TabsContent value='invitees'>
                   <InviteesTable />
                 </TabsContent>
                 <TabsContent value='records'>
                   <RebateRecordsTable />
+                </TabsContent>
+                <TabsContent value='withdrawals'>
+                  <WithdrawalsTable />
                 </TabsContent>
               </Tabs>
 
@@ -150,6 +158,7 @@ export function TappoRewardsPage() {
         accountName={overview?.alipay_name ?? ''}
         accountNo={overview?.alipay_account ?? ''}
         onEditAccount={handleEditAccount}
+        onSubmitted={() => setTab('withdrawals')}
       />
 
       <WithdrawAccountDialog

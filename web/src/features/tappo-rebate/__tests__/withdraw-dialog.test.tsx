@@ -28,7 +28,7 @@ import { WithdrawDialog } from '../components/dialogs/withdraw-dialog'
 // The default currency config displays quota in USD at 500,000 quota per $1.
 const QUOTA_PER_USD = 500_000
 
-function renderDialog(onOpenChange = vi.fn()) {
+function renderDialog(onOpenChange = vi.fn(), onSubmitted = vi.fn()) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   })
@@ -42,10 +42,11 @@ function renderDialog(onOpenChange = vi.fn()) {
         accountName='张三'
         accountNo='13800000000'
         onEditAccount={vi.fn()}
+        onSubmitted={onSubmitted}
       />
     </QueryClientProvider>
   )
-  return { onOpenChange }
+  return { onOpenChange, onSubmitted }
 }
 
 afterEach(() => {
@@ -78,18 +79,19 @@ describe('WithdrawDialog', () => {
     ).toBeDisabled()
   })
 
-  it('submits the amount as quota and closes after the server accepts it', async () => {
+  it('submits the amount as quota, closes and reports success after the server accepts it', async () => {
     const post = vi.spyOn(api, 'post').mockResolvedValue({
       data: { success: true, message: 'Withdrawal request submitted' },
     })
     const user = userEvent.setup()
-    const { onOpenChange } = renderDialog()
+    const { onOpenChange, onSubmitted } = renderDialog()
     const input = screen.getByLabelText('Withdrawal amount')
     await user.clear(input)
     await user.type(input, '120')
     await user.click(screen.getByRole('button', { name: 'Submit request' }))
 
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false))
+    expect(onSubmitted).toHaveBeenCalledOnce()
     expect(post).toHaveBeenCalledWith('/api/tappo/rebate/withdrawals', {
       quota: 120 * QUOTA_PER_USD,
     })
@@ -103,7 +105,7 @@ describe('WithdrawDialog', () => {
       },
     })
     const user = userEvent.setup()
-    const { onOpenChange } = renderDialog()
+    const { onOpenChange, onSubmitted } = renderDialog()
     await user.click(screen.getByRole('button', { name: 'Submit request' }))
 
     await waitFor(() =>
@@ -112,5 +114,6 @@ describe('WithdrawDialog', () => {
       ).toBeEnabled()
     )
     expect(onOpenChange).not.toHaveBeenCalledWith(false)
+    expect(onSubmitted).not.toHaveBeenCalled()
   })
 })

@@ -48,16 +48,15 @@ function navItemUrls(status: Record<string, unknown>) {
 }
 
 describe('invitation rebate sidebar entries', () => {
-  it('shows the user pages only when rebates are enabled', () => {
-    expect(navItemUrls({ tappo_rebate_enabled: true }).personal).toEqual(
-      expect.arrayContaining(['/tappo-rewards', '/tappo-withdrawals'])
+  it('shows one invitation rewards entry only when rebates are enabled', () => {
+    const enabled = navItemUrls({ tappo_rebate_enabled: true }).personal ?? []
+    expect(enabled.filter((url) => url.startsWith('/tappo-'))).toEqual([
+      '/tappo-rewards',
+    ])
+    expect(navItemUrls({ tappo_rebate_enabled: false }).personal).not.toContain(
+      '/tappo-rewards'
     )
-    expect(navItemUrls({ tappo_rebate_enabled: false }).personal).not.toEqual(
-      expect.arrayContaining(['/tappo-rewards'])
-    )
-    expect(navItemUrls({}).personal).not.toEqual(
-      expect.arrayContaining(['/tappo-withdrawals'])
-    )
+    expect(navItemUrls({}).personal).not.toContain('/tappo-rewards')
   })
 
   it('always lists rebate management for administrators to turn it on', () => {
