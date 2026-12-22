@@ -95,6 +95,7 @@ export function TappoRewardsPage() {
           <div className='mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
             <RewardsStats
               overview={overview}
+              updatedAt={overviewQuery.dataUpdatedAt}
               loading={overviewQuery.isLoading}
               withdrawEnabled={rules?.withdraw_enabled === true}
               complianceConfirmed={

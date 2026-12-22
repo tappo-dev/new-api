@@ -30,6 +30,7 @@ import type { RebateOverview } from '../types'
 
 interface RewardsStatsProps {
   overview?: RebateOverview
+  updatedAt: number
   loading?: boolean
   withdrawEnabled: boolean
   complianceConfirmed: boolean
@@ -44,7 +45,7 @@ export function RewardsStats(props: RewardsStatsProps) {
 
   let pendingHint = t('Nothing pending')
   if (overview && overview.next_release_at > 0) {
-    const days = daysUntil(overview.next_release_at, Date.now() / 1000)
+    const days = daysUntil(overview.next_release_at, props.updatedAt / 1000)
     pendingHint =
       days > 0
         ? t('Next credit in {{days}} days', { days })

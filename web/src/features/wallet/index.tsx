@@ -23,6 +23,7 @@ import { SectionPageLayout } from '@/components/layout'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { getSelf } from '@/lib/api'
+import { handleServerError } from '@/lib/handle-server-error'
 
 import { AffiliateRewardsCard } from './components/affiliate-rewards-card'
 import { BillingHistoryDialog } from './components/dialogs/billing-history-dialog'
@@ -73,7 +74,13 @@ export function Wallet(props: WalletProps) {
   const [paymentLoading, setPaymentLoading] = useState<string | null>(null)
   const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
   const [transferDialogOpen, setTransferDialogOpen] = useState(false)
-  const [billingDialogOpen, setBillingDialogOpen] = useState(false)
+  const showHistory = props.initialShowHistory === true
+  const [billingDialogOpen, setBillingDialogOpen] = useState(showHistory)
+  const [historyRequested, setHistoryRequested] = useState(showHistory)
+  if (showHistory !== historyRequested) {
+    setHistoryRequested(showHistory)
+    if (showHistory) setBillingDialogOpen(true)
+  }
   const [redemptionCode, setRedemptionCode] = useState('')
   const [creemDialogOpen, setCreemDialogOpen] = useState(false)
   const [selectedCreemProduct, setSelectedCreemProduct] =
@@ -110,31 +117,31 @@ export function Wallet(props: WalletProps) {
     useWaffoPancakePayment()
 
   // Fetch and refresh user data
-  const fetchUser = useCallback(async () => {
-    try {
-      setUserLoading(true)
-      const response = await getSelf()
-      if (response.success && response.data) {
-        setUser(response.data as UserWalletData)
-      }
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Failed to fetch user data:', error)
-    } finally {
-      setUserLoading(false)
-    }
+  const loadUser = useCallback(() => {
+    return getSelf()
+      .then((response) => {
+        if (response.success && response.data) {
+          setUser(response.data as UserWalletData)
+        }
+      })
+      .catch(handleServerError)
+      .finally(() => setUserLoading(false))
   }, [])
 
-  useEffect(() => {
-    fetchUser()
-  }, [fetchUser])
+  const fetchUser = useCallback(() => {
+    setUserLoading(true)
+    return loadUser()
+  }, [loadUser])
 
   useEffect(() => {
-    if (props.initialShowHistory) {
-      setBillingDialogOpen(true)
+    void loadUser()
+  }, [loadUser])
+
+  useEffect(() => {
+    if (showHistory) {
       window.history.replaceState({}, '', window.location.pathname)
     }
-  }, [props.initialShowHistory])
+  }, [showHistory])
 
   // Initialize topup amount when topup info is loaded
   const topupAmountInitializedRef = useRef(false)
